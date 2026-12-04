@@ -4,10 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ฐานข้อมูลศิษย์เก่า LIS / IS SWU</title>
-<style>body{font-family:system-ui,sans-serif;display:flex;align-items:center;justify-content:center;min-height:90vh;color:#555}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!-- หน้าตาเหมือนข้อความกำลังโหลดของระบบ ผู้ใช้จึงเห็นเป็นขั้นตอนเดียว -->
+<style>body{margin:0;background:#F4F4F5;font-family:'IBM Plex Sans Thai',system-ui,sans-serif;line-height:1.7;font-size:16px}.boot{padding:48px;text-align:center;color:#5C6068}</style>
 </head>
 <body>
-<p id="msg">กำลังโหลด…</p>
+<div id="app"><div class="boot" id="msg">กำลังโหลด…</div></div>
 <script>
 (function () {
   var API = 'https://script.google.com/macros/s/AKfycbwqvZIAlAZJrm8VT-cTXNLNzgWQm3tmwZuFReqCXd8yNrNFY_Gtog3UInTZGUED2BKnxA/exec';
