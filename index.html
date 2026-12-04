@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ฐานข้อมูลศิษย์เก่า LIS / IS SWU</title>
+<style>body{font-family:system-ui,sans-serif;display:flex;align-items:center;justify-content:center;min-height:90vh;color:#555}</style>
+</head>
+<body>
+<p id="msg">กำลังโหลด…</p>
+<script>
+(function () {
+  var API = 'https://script.google.com/macros/s/AKfycbwqvZIAlAZJrm8VT-cTXNLNzgWQm3tmwZuFReqCXd8yNrNFY_Gtog3UInTZGUED2BKnxA/exec';
+  var q = new URLSearchParams(location.search);
+  var page = String(q.get('page') || 'home').replace(/[^a-z]/g, '').slice(0, 20);
+  var token = String(q.get('t') || '').replace(/[^a-zA-Z0-9-]/g, '').slice(0, 64);
+  fetch(API + '?asset=shell', { credentials: 'omit' })
+    .then(function (r) { return r.text(); })
+    .then(function (html) {
+      if (html.indexOf('id="app"') < 0) throw new Error('bad');
+      html = html.replace('__PAGE__', page).replace('__TOKEN__', token).replace('<head>',
+        '<head><meta name="viewport" content="width=device-width, initial-scale=1">' +
+        '<title>ฐานข้อมูลศิษย์เก่า LIS / IS SWU</title>' +
+        '<script>window.ALUMNI_API_URL=' + JSON.stringify(API) + ';<\/script>');
+      document.open(); document.write(html); document.close();
+    })
+    .catch(function () {
+      document.getElementById('msg').textContent = 'โหลดระบบไม่สำเร็จ กรุณารีเฟรชหน้านี้อีกครั้ง';
+    });
+})();
+</script>
+</body>
+</html>
