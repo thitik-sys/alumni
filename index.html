@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>ฐานข้อมูลศิษย์เก่า LIS / IS SWU</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -22,9 +24,13 @@
     .then(function (html) {
       if (html.indexOf('id="app"') < 0) throw new Error('bad');
       html = html.replace('__PAGE__', page).replace('__TOKEN__', token).replace('<head>',
-        '<head><meta name="viewport" content="width=device-width, initial-scale=1">' +
+        '<head><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1">' +
         '<title>ฐานข้อมูลศิษย์เก่า LIS / IS SWU</title>' +
         '<script>window.ALUMNI_API_URL=' + JSON.stringify(API) + ';<\/script>');
+      if (token) {
+        var clean = location.pathname + (q.has('page') ? '?page=' + encodeURIComponent(page) : '');
+        history.replaceState(null, '', clean);
+      }
       document.open(); document.write(html); document.close();
     })
     .catch(function () {
